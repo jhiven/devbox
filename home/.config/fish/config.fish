@@ -10,6 +10,3 @@ if status is-interactive
         mise activate fish | source
     end
 end
-
-function fish_title
-end
