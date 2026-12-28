@@ -15,4 +15,6 @@ for c in bc bzip2 chpasswd curl diff find findmnt gpg hostname less lsof man mou
   command -v "$c" >/dev/null || type -P "$c" >/dev/null || missing+=" $c"
 done
 [ -z "$missing" ] || { echo "MISSING:$missing"; exit 1; }
+# distrobox-init installs these by name and fails if another package conflicts.
+rpm -q man less >/dev/null || { echo "MISSING: real man/less packages"; exit 1; }
 echo "smoke test passed"
