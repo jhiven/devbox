@@ -17,4 +17,7 @@ done
 [ -z "$missing" ] || { echo "MISSING:$missing"; exit 1; }
 # distrobox-init installs these by name and fails if another package conflicts.
 rpm -q man less >/dev/null || { echo "MISSING: real man/less packages"; exit 1; }
+for t in tmux-256color xterm-256color; do
+  TERM=$t clear >/dev/null || { echo "MISSING: terminfo for $t"; exit 1; }
+done
 echo "smoke test passed"

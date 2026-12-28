@@ -10,6 +10,6 @@ RUN zypper -n refresh && zypper -n install \
       bash-completion bc bzip2 diffutils findutils glibc-locale gpg2 hostname \
       iputils keyutils less -busybox-less lsof man -mandoc man-pages mtr ncurses-utils nss-mdns \
       openssh-clients pigz pinentry procps rsync shadow sudo \
-      system-group-wheel time timezone tree util-linux util-linux-systemd \
+      system-group-wheel terminfo time timezone tree util-linux util-linux-systemd \
       wget words xauth zip \
     && zypper clean -a
