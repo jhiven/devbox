@@ -126,8 +126,12 @@ distrobox enter tw -- stow -D --no-folding --dir="$PWD" --target="$HOME" home
 distrobox rm --force tw
 ```
 
-## Credits
+## License
 
-The dotfiles include code from [kickstart.nvim](https://github.com/nvim-lua/kickstart.nvim),
-[Tide](https://github.com/IlanCosman/tide) and [Fisher](https://github.com/jorgebucaran/fisher),
-which are all MIT licensed.
+[MIT](LICENSE).
+
+The dotfiles include code from these projects, also under the MIT license:
+
+- [kickstart.nvim](https://github.com/nvim-lua/kickstart.nvim) ([license](home/.config/nvim/LICENSE.md))
+- [Tide](https://github.com/IlanCosman/tide) ([license](third-party-licenses/tide.txt))
+- [Fisher](https://github.com/jorgebucaran/fisher) ([license](third-party-licenses/fisher.txt))
