@@ -19,3 +19,9 @@ case "${1:-}" in
 esac
 distrobox assemble create --replace --file distrobox.ini
 distrobox enter tw -- stow --restow --no-folding --dir="$PWD" --target="$HOME" home
+
+# Install the tmux plugins listed in the config. Existing ones are left alone.
+{ grep -oP "^set -g @plugin '\\K[^']+" home/.tmux.conf 2>/dev/null || true; } | while read -r plugin; do
+  dir="$HOME/.tmux/plugins/${plugin##*/}"
+  [ -d "$dir" ] || git clone -q --depth 1 "https://github.com/$plugin" "$dir"
+done

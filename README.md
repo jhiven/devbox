@@ -24,7 +24,7 @@ without upgrading the system or needing root for everyday work.
 | Editor | Neovim |
 | Build tools | gcc, g++, make, pkg-config, OpenSSL headers, tree-sitter |
 | Clients | git, psql, Docker CLI with Compose |
-| Dotfiles | fish with the [Tide](https://github.com/IlanCosman/tide) prompt, a [kickstart](https://github.com/nvim-lua/kickstart.nvim)-based Neovim config, Claude Code settings |
+| Dotfiles | fish with the [Tide](https://github.com/IlanCosman/tide) prompt, a [kickstart](https://github.com/nvim-lua/kickstart.nvim)-based Neovim config, tmux with [Catppuccin](https://github.com/catppuccin/tmux), Claude Code settings |
 
 Rust, Node, Go and Claude Code are not in the image. Install them in your home
 folder, for example with [rustup](https://rustup.rs/) and
@@ -73,6 +73,9 @@ run the script again.
 `rebuild.sh` closes everything running in the container, including tmux
 sessions, and drops packages you added by hand.
 
+tmux uses `Ctrl-a` as its prefix. Sessions in the container are separate from
+tmux sessions on the host.
+
 To open it directly over SSH, add this to `~/.ssh/config` on your own computer:
 
 ```
@@ -101,7 +104,7 @@ Never commit secrets to `home/`. Everything in a public repo can be read by anyo
 |---|---|
 | `Containerfile` | Packages in the image |
 | `distrobox.ini` | Defines the `tw` container |
-| `rebuild.sh` | Gets the image, recreates the container, links the dotfiles |
+| `rebuild.sh` | Gets the image, recreates the container, links the dotfiles, installs tmux plugins |
 | `smoke-test.sh` | Checks that every tool in the image starts |
 | `home/` | Dotfiles |
 | `.github/workflows/image.yml` | Builds, tests and publishes the image |
