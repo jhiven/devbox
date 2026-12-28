@@ -1,0 +1,4 @@
+.credentials.json
+.claude.json
+fish_variables
+.env*
